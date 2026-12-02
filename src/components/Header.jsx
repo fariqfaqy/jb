@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import portraitImg from '../assets/jubakti-profile.jpg';
 
 const NAV_ITEMS = [
   { id: 'profile', label: 'Profile' },
@@ -11,6 +12,15 @@ const NAV_ITEMS = [
 export default function Header({ activeSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
+
   const handleNavClick = () => {
     setMobileOpen(false);
   };
@@ -18,66 +28,92 @@ export default function Header({ activeSection }) {
   return (
     <header className="site-header">
       <div className="site-container header-inner">
-        <a href="#top" className="header-brand" aria-label="Jubakti Anggoro, S.E. Home">
-          <span className="header-brand-name">Jubakti Anggoro, S.E.</span>
-          <span className="header-brand-meta">UNIVERSITAS DIPONEGORO</span>
+        <a
+          href="#top"
+          className="header-brand"
+          aria-label="Jubakti Anggoro, S.E. Home"
+          onClick={handleNavClick}
+        >
+          <span className="header-avatar">
+            <img src={portraitImg} alt="" className="header-avatar-img" />
+          </span>
+          <span className="header-brand-text">
+            <span className="header-brand-name">Jubakti Anggoro, S.E.</span>
+            <span className="header-brand-meta">UNIVERSITAS DIPONEGORO</span>
+          </span>
         </a>
 
         <nav className="header-nav" aria-label="Primary navigation">
           <ul className="nav-links">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id} className="nav-item">
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`nav-link ${isActive ? 'active' : ''}`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="header-active-indicator"
+                        className="nav-active-pill"
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    )}
+                    <span className="nav-link-label">{item.label}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         <button
           type="button"
-          className="mobile-menu-btn"
+          className={`mobile-menu-btn ${mobileOpen ? 'is-open' : ''}`}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
         >
-          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+          <span className="hamburger-lines" aria-hidden="true">
+            <span className="hamburger-line hamburger-line-top" />
+            <span className="hamburger-line hamburger-line-mid" />
+            <span className="hamburger-line hamburger-line-bot" />
+          </span>
         </button>
       </div>
 
-      <div className={`mobile-drawer ${mobileOpen ? 'open' : ''}`}>
-        <ul
-          style={{
-            listStyle: 'none',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.85rem',
-          }}
-        >
-          {NAV_ITEMS.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                onClick={handleNavClick}
-                style={{
-                  display: 'block',
-                  fontFamily: 'var(--font-heading)',
-                  fontWeight: 700,
-                  fontSize: '1.02rem',
-                  color: activeSection === item.id ? 'var(--accent)' : 'var(--ink)',
-                  padding: '0.25rem 0',
-                }}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            className="mobile-drawer"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <ul className="mobile-nav-list">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      aria-current={isActive ? 'location' : undefined}
+                      onClick={handleNavClick}
+                      className={`mobile-nav-link ${isActive ? 'active' : ''}`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && <span className="mobile-active-dot" aria-hidden="true" />}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

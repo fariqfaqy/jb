@@ -1,21 +1,15 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
 export default function ActivitiesSection({ activities }) {
   return (
-    <section id="activities" className="editorial-section editorial-band-white section-anchor">
+    <section id="activities" className="editorial-section section-anchor">
       <div className="site-container">
         <div className="editorial-grid">
           <div className="section-rail">
-            <div className="section-num">03 / ENGAGEMENTS</div>
             <h2 className="section-heading">Activities &amp; Engagements</h2>
-            <p className="section-note">
-              Selected international conferences, global field schools, and collaborative research
-              networks in environmental governance and coastal sustainability.
-            </p>
           </div>
 
           <motion.ol
@@ -55,7 +49,11 @@ export default function ActivitiesSection({ activities }) {
 
                 <div>
                   <div className="activity-category">{activity.category}</div>
-                  <h3 className="activity-title">{activity.title}</h3>
+                  <h3 className="activity-title">
+                    <a href={activity.url} target="_blank" rel="noopener noreferrer">
+                      {activity.title}
+                    </a>
+                  </h3>
                   <p className="activity-role">{activity.role}</p>
 
                   {activity.presentationTitle && (
@@ -66,17 +64,6 @@ export default function ActivitiesSection({ activities }) {
                   )}
 
                   <p className="activity-summary">{activity.summary}</p>
-
-                  <a
-                    href={activity.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-link"
-                    style={{ fontSize: '0.88rem' }}
-                  >
-                    <span>{activity.linkLabel}</span>
-                    <ArrowUpRight size={14} strokeWidth={1.75} />
-                  </a>
                 </div>
               </li>
             ))}

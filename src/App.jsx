@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import Header from './components/Header';
-import ProfileSection from './components/ProfileSection';
+import ProfileSection, { HeroSection } from './components/ProfileSection';
 import PublicationsSection from './components/PublicationsSection';
 import ActivitiesSection from './components/ActivitiesSection';
 import ContactSection from './components/ContactSection';
@@ -44,12 +44,19 @@ export default function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const marker = window.scrollY + window.innerHeight * 0.32;
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 32;
+      if (atBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const threshold = window.innerHeight * 0.35;
       let current = 'profile';
 
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= marker) {
+        if (el && el.getBoundingClientRect().top <= threshold) {
           current = id;
         }
       }
@@ -59,12 +66,16 @@ export default function App() {
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   return (
-    <div className="site-shell">
-      {/* Ambient Coastal Video Background (web.mp4 on desktop, laut.mp4 on mobile) */}
+    <div id="top" className="site-shell">
+      {/* Single Ambient Coastal Video Background (web.mp4 on desktop, laut.mp4 on mobile) */}
       <div className="video-background-container no-print" aria-hidden="true">
         <video
           key={isDesktop ? 'desktop-ocean' : 'mobile-ocean'}
@@ -78,7 +89,6 @@ export default function App() {
           <source src={isDesktop ? seaVideoDesktop : seaVideoMobile} type="video/mp4" />
           <source src={isDesktop ? '/web.mp4' : '/laut.mp4'} type="video/mp4" />
         </video>
-        <div className="video-atmosphere" />
       </div>
 
       <motion.div className="reading-progress no-print" style={{ scaleX }} aria-hidden="true" />
@@ -87,19 +97,25 @@ export default function App() {
         <Header activeSection={activeSection} />
 
         <main>
-          <ProfileSection profile={academicData.profile} />
+          <HeroSection profile={academicData.profile} />
 
-          <PublicationsSection
-            publications={academicData.publications}
-            scholarMetrics={academicData.scholarMetrics}
-          />
+          <div className="content-flow">
+            <ProfileSection profile={academicData.profile} />
 
-          <ActivitiesSection activities={academicData.activities} />
+            <PublicationsSection
+              publications={academicData.publications}
+              scholarMetrics={academicData.scholarMetrics}
+              ongoingProjects={academicData.ongoingProjects}
+            />
 
-          <ContactSection
-            profile={academicData.profile}
-            onOpenCv={() => setCvModalOpen(true)}
-          />
+            <ActivitiesSection activities={academicData.activities} />
+
+            <ContactSection
+              profile={academicData.profile}
+              galleryPhotos={academicData.galleryPhotos}
+              onOpenCv={() => setCvModalOpen(true)}
+            />
+          </div>
         </main>
 
         <Footer profile={academicData.profile} />

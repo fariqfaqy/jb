@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react';
+import { ArrowUpRight, FileText, Mail, X } from 'lucide-react';
 import {
   GoogleScholarIcon,
   InstagramIcon,
@@ -10,79 +10,80 @@ import {
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
-export default function ContactSection({ profile, onOpenCv }) {
-  const [copied, setCopied] = useState(false);
+export default function ContactSection({ profile, galleryPhotos = [], onOpenCv }) {
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
 
-  const handleCopyEmail = async () => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(profile.email);
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = profile.email;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-      }
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = profile.email;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
-    }
-  };
+  useEffect(() => {
+    if (!selectedPhoto) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPhoto(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPhoto]);
 
   const channels = [
     {
       name: 'Google Scholar',
-      handle: 'Publications & Citation Index',
       url: profile.googleScholarUrl,
       icon: <GoogleScholarIcon size={18} />,
     },
     {
       name: 'ORCID',
-      handle: profile.orcidId,
       url: profile.orcidUrl,
       icon: <OrcidIcon size={18} />,
     },
     {
       name: 'LinkedIn',
-      handle: 'linkedin.com/in/jubaktianggoro',
       url: profile.linkedinUrl,
       icon: <LinkedInIcon size={18} />,
     },
     {
       name: 'Instagram',
-      handle: '@jubakt',
       url: profile.instagramUrl,
       icon: <InstagramIcon size={18} />,
     },
   ];
 
   return (
-    <section id="contact" className="editorial-section editorial-band-slate section-anchor">
+    <section id="contact" className="editorial-section section-anchor">
       <div className="site-container">
         <div className="editorial-grid">
           <div className="section-rail">
-            <div className="section-num">04 / CONTACT</div>
             <h2 className="section-heading">Contact &amp; Affiliation</h2>
-            <p className="section-note">
-              For academic correspondence, research collaboration, teaching inquiries, or
-              conference invitations, please reach out via email or institutional profiles.
-            </p>
+
+            {galleryPhotos.length > 0 && (
+              <div className="contact-marquee" aria-label="Research and fieldwork photo gallery">
+                <div className="contact-marquee-track">
+                  {[0, 1].map((copyIdx) => (
+                    <div
+                      key={copyIdx}
+                      className="contact-marquee-group"
+                      aria-hidden={copyIdx === 1 ? 'true' : undefined}
+                    >
+                      {galleryPhotos.map((photo) => (
+                        <button
+                          key={`${copyIdx}-${photo.id}`}
+                          type="button"
+                          className="contact-marquee-card"
+                          tabIndex={copyIdx === 1 ? -1 : 0}
+                          aria-label={photo.alt}
+                          onClick={() => setSelectedPhoto(photo)}
+                        >
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            loading="lazy"
+                            className="contact-marquee-img"
+                            style={{ objectPosition: photo.position || '50% 40%' }}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <motion.div
@@ -93,29 +94,27 @@ export default function ContactSection({ profile, onOpenCv }) {
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
           >
             <div>
-              <div className="affiliation-block">
-                <div className="subblock-title">Institutional Affiliation</div>
-                <address className="affiliation-lines" style={{ fontStyle: 'normal' }}>
-                  <span>{profile.department}</span>
-                  <span>Universitas Diponegoro</span>
-                  <span className="affiliation-city">{profile.city}</span>
-                </address>
-              </div>
+              <div className="contact-info-card">
+                <div className="affiliation-block">
+                  <div className="subblock-title">Institutional Affiliation</div>
+                  <address className="affiliation-lines" style={{ fontStyle: 'normal' }}>
+                    <span>Faculty of Economics and Business</span>
+                    <span>Universitas Diponegoro</span>
+                    <span className="affiliation-city">{profile.city}</span>
+                  </address>
+                </div>
 
-              <div className="email-block">
-                <div className="subblock-title">Direct Correspondence</div>
-                <a href={`mailto:${profile.email}`} className="email-address">
-                  {profile.email}
-                </a>
-                <div className="email-actions">
-                  <a href={`mailto:${profile.email}`} className="btn-ink btn-sm">
-                    <Mail size={14} strokeWidth={1.75} />
-                    <span>Send Email</span>
+                <div className="email-block" style={{ marginBottom: 0 }}>
+                  <div className="subblock-title">Open for Collaboration</div>
+                  <a href={`mailto:${profile.email}`} className="email-address">
+                    {profile.email}
                   </a>
-                  <button type="button" className="btn-outline btn-sm" onClick={handleCopyEmail}>
-                    {copied ? <Check size={14} strokeWidth={2} /> : <Copy size={14} strokeWidth={1.75} />}
-                    <span>{copied ? 'Email Copied' : 'Copy Address'}</span>
-                  </button>
+                  <div className="email-actions">
+                    <a href={`mailto:${profile.email}`} className="btn-ink btn-sm">
+                      <Mail size={14} strokeWidth={1.75} />
+                      <span>Send Email</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -145,10 +144,7 @@ export default function ContactSection({ profile, onOpenCv }) {
                     >
                       <div className="directory-left">
                         <span className="directory-icon">{channel.icon}</span>
-                        <div>
-                          <div className="directory-name">{channel.name}</div>
-                          <div className="directory-handle">{channel.handle}</div>
-                        </div>
+                        <span className="directory-name">{channel.name}</span>
                       </div>
                       <ArrowUpRight size={16} strokeWidth={1.75} className="directory-arrow" />
                     </a>
@@ -159,6 +155,31 @@ export default function ContactSection({ profile, onOpenCv }) {
           </motion.div>
         </div>
       </div>
+
+      {selectedPhoto && (
+        <div
+          className="gallery-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged gallery photograph"
+          onClick={() => setSelectedPhoto(null)}
+        >
+          <button
+            type="button"
+            className="gallery-lightbox-close"
+            aria-label="Close photograph"
+            onClick={() => setSelectedPhoto(null)}
+          >
+            <X size={20} />
+          </button>
+          <img
+            src={selectedPhoto.src}
+            alt={selectedPhoto.alt}
+            className="gallery-lightbox-img"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </section>
   );
 }

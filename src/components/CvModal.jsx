@@ -24,7 +24,7 @@ export default function CvModal({ isOpen, onClose, data }) {
 
   if (!isOpen) return null;
 
-  const { profile, publications, activities } = data;
+  const { profile, publications, ongoingProjects = [], activities } = data;
 
   return (
     <div
@@ -146,6 +146,21 @@ export default function CvModal({ isOpen, onClose, data }) {
               ))}
             </ol>
           </section>
+
+          {ongoingProjects.length > 0 && (
+            <section className="cv-section">
+              <h2 className="cv-section-title">Ongoing Projects</h2>
+              {ongoingProjects.map((project) => (
+                <div key={project.id} className="cv-item">
+                  <div className="cv-item-row">
+                    <span className="cv-item-title">{project.collaborator}</span>
+                    <span className="cv-item-date">{project.period}</span>
+                  </div>
+                  <div className="cv-item-sub">{project.topic}</div>
+                </div>
+              ))}
+            </section>
+          )}
 
           <section className="cv-section" style={{ marginBottom: 0 }}>
             <h2 className="cv-section-title">Selected Activities &amp; International Engagements</h2>

@@ -2,6 +2,23 @@ import ircbePhoto from '../assets/activities/ircbe-2026.jpg';
 import marlispacePhoto from '../assets/activities/marlispace-2026.jpg';
 import chilikaPhoto from '../assets/activities/chilika-v2v-2025.jpg';
 import v2vProfilePhoto from '../assets/activities/v2v-profile.jpg';
+import gallery01 from '../assets/gallery/gallery-01.jpg';
+import gallery02 from '../assets/gallery/gallery-02.jpg';
+import gallery03 from '../assets/gallery/gallery-03.jpg';
+import gallery04 from '../assets/gallery/gallery-04.jpg';
+import gallery05 from '../assets/gallery/gallery-05.jpg';
+import gallery06 from '../assets/gallery/gallery-06.jpg';
+import gallery07 from '../assets/gallery/gallery-07.jpg';
+import gallery08 from '../assets/gallery/gallery-08.jpg';
+import gallery09 from '../assets/gallery/gallery-09.jpg';
+import gallery10 from '../assets/gallery/gallery-10.jpg';
+import gallery11 from '../assets/gallery/gallery-11.jpg';
+import gallery12 from '../assets/gallery/gallery-12.jpg';
+import gallery13 from '../assets/gallery/gallery-13.jpg';
+import gallery14 from '../assets/gallery/gallery-14.jpg';
+import gallery15 from '../assets/gallery/gallery-15.jpg';
+import gallery16 from '../assets/gallery/gallery-16.jpg';
+import gallery17 from '../assets/gallery/gallery-17.jpg';
 
 export const academicData = {
   profile: {
@@ -66,6 +83,17 @@ export const academicData = {
     i10Index: 0,
     profileUrl: 'https://scholar.google.com/citations?user=4Ewu6UAAAAAJ&hl=id',
   },
+
+  ongoingProjects: [
+    {
+      id: 'ongoing-subak-tpb-2026',
+      period: '2026–2027',
+      collaborator:
+        'Research Collaboration with Prof. Alfons (Adjunct Professor, Wageningen University & Research – WUR, the Netherlands)',
+      topic:
+        'Land-Use Conversion in the Subak System: Theory of Planned Behavior (TPB), Ubud, Bali, Indonesia.',
+    },
+  ],
 
   publications: [
     {
@@ -431,5 +459,25 @@ export const academicData = {
       linkLabel: 'View Official V2V Researcher Profile',
       url: 'https://www.v2vglobalpartnership.org/v2v-students/jubakti-anggoro',
     },
+  ],
+
+  galleryPhotos: [
+    { id: 'gal-01', src: gallery01, alt: 'Academic conference at Universitas Negeri Semarang', position: '50% 26%' },
+    { id: 'gal-02', src: gallery02, alt: 'Online TPB research collaboration meeting with Wageningen University researchers', position: '50% 45%' },
+    { id: 'gal-03', src: gallery03, alt: 'Indonesia-India sistering research collaboration seminar on Pulicat Lagoon and Rawa Pening Lake', position: '50% 45%' },
+    { id: 'gal-04', src: gallery04, alt: 'Research presentation at The 4th IRCBE 2026 FEB UNDIP', position: '50% 40%' },
+    { id: 'gal-05', src: gallery05, alt: 'PUSAKA Jateng 2026 regional policy forum delegation', position: '50% 42%' },
+    { id: 'gal-06', src: gallery06, alt: 'Academic visit at Faculty of Economics and Business UNMAS Denpasar', position: '50% 42%' },
+    { id: 'gal-07', src: gallery07, alt: 'Coastal fieldwork with local fish-drying community', position: '50% 34%' },
+    { id: 'gal-08', src: gallery08, alt: 'Household survey and interviews with coastal fish processors', position: '50% 35%' },
+    { id: 'gal-09', src: gallery09, alt: 'Field observation at coastal fish auction market', position: '50% 45%' },
+    { id: 'gal-10', src: gallery10, alt: 'Community empowerment program at Purworejo Village', position: '50% 40%' },
+    { id: 'gal-11', src: gallery11, alt: 'UNDIP WCU-Equity community service program at SMAN 3 Semarang', position: '50% 56%' },
+    { id: 'gal-12', src: gallery12, alt: 'Coastal tidal flood research team in the field', position: '50% 38%' },
+    { id: 'gal-13', src: gallery13, alt: 'Visiting professor workshop and community dialogue', position: '50% 42%' },
+    { id: 'gal-14', src: gallery14, alt: 'Research collaboration meeting with Prof. Alfons Oude Lansink in Ubud, Bali', position: '50% 34%' },
+    { id: 'gal-15', src: gallery15, alt: 'MARLISPACE 2026 International Conference in Nha Trang, Vietnam', position: '50% 62%' },
+    { id: 'gal-16', src: gallery16, alt: 'Representing Indonesia at MARLISPACE 2026 International Conference in Nha Trang, Vietnam', position: '50% 65%' },
+    { id: 'gal-17', src: gallery17, alt: 'Universitas Diponegoro field research and community service team', position: '95% 60%' },
   ],
 };
