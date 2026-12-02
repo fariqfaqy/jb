@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'motion/react';
 import Header from './components/Header';
 import ProfileSection, { HeroSection } from './components/ProfileSection';
 import PublicationsSection from './components/PublicationsSection';
@@ -20,13 +19,6 @@ export default function App() {
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
   const videoRef = useRef(null);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 32,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const handleResize = () => {
@@ -90,8 +82,6 @@ export default function App() {
           <source src={isDesktop ? '/web.mp4' : '/laut.mp4'} type="video/mp4" />
         </video>
       </div>
-
-      <motion.div className="reading-progress no-print" style={{ scaleX }} aria-hidden="true" />
 
       <div className="site-foreground">
         <Header activeSection={activeSection} />

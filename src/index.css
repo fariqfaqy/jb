@@ -176,19 +176,6 @@ img {
   scroll-margin-top: var(--header-height);
 }
 
-/* Top Reading Progress Hairline */
-.reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #7dd3fc;
-  transform-origin: 0% 50%;
-  z-index: 90;
-  pointer-events: none;
-}
-
 /* ==========================================================================
    HEADER / MASTHEAD (DEEP OCEAN BLUE)
    ========================================================================== */
