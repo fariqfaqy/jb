@@ -37,7 +37,7 @@ export default function CvModal({ isOpen, onClose, data }) {
       <div className="cv-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="cv-toolbar no-print">
           <span className="cv-toolbar-label">
-            Curriculum Vitae<span className="cv-toolbar-sub"> · Printable Document</span>
+            Curriculum Vitae<span className="cv-toolbar-sub"> · ATS Academic Format</span>
           </span>
           <div className="cv-toolbar-actions">
             <button
@@ -67,16 +67,19 @@ export default function CvModal({ isOpen, onClose, data }) {
               {profile.fullName}
             </h2>
             <p className="cv-tagline">
-              {profile.headline} · {profile.city}
+              {profile.headline} | {profile.city}
             </p>
             <div className="cv-contact-line">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <span className="cv-sep" aria-hidden="true">|</span>
               <a href={profile.orcidUrl} target="_blank" rel="noopener noreferrer">
                 ORCID: {profile.orcidId}
               </a>
+              <span className="cv-sep" aria-hidden="true">|</span>
               <a href={profile.googleScholarUrl} target="_blank" rel="noopener noreferrer">
                 Google Scholar
               </a>
+              <span className="cv-sep" aria-hidden="true">|</span>
               <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
@@ -84,12 +87,12 @@ export default function CvModal({ isOpen, onClose, data }) {
           </header>
 
           <section className="cv-section">
-            <h2 className="cv-section-title">Academic Profile</h2>
+            <h3 className="cv-section-title">Academic Profile</h3>
             {profile.aboutParagraphs.map((paragraph, idx) => (
               <p
                 key={idx}
                 className="cv-prose"
-                style={{ marginBottom: idx === 0 ? '0.65rem' : 0 }}
+                style={{ marginBottom: idx === 0 ? '0.55rem' : 0 }}
               >
                 {paragraph}
               </p>
@@ -97,12 +100,7 @@ export default function CvModal({ isOpen, onClose, data }) {
           </section>
 
           <section className="cv-section">
-            <h2 className="cv-section-title">Research Interests</h2>
-            <p className="cv-item-sub">{profile.researchInterests.join('  ·  ')}</p>
-          </section>
-
-          <section className="cv-section">
-            <h2 className="cv-section-title">Education</h2>
+            <h3 className="cv-section-title">Education</h3>
             {profile.education.map((edu) => (
               <div key={edu.degree} className="cv-item">
                 <div className="cv-item-row">
@@ -115,17 +113,38 @@ export default function CvModal({ isOpen, onClose, data }) {
           </section>
 
           <section className="cv-section">
-            <h2 className="cv-section-title">Academic Appointments &amp; Affiliations</h2>
-            {profile.appointments.map((item) => (
-              <div key={item.role} className="cv-item">
-                <div className="cv-item-title">{item.role}</div>
-                <div className="cv-item-sub">{item.organization}</div>
-              </div>
-            ))}
+            <h3 className="cv-section-title">Research Interests</h3>
+            <p className="cv-item-sub">{profile.researchInterests.join(' | ')}</p>
           </section>
 
           <section className="cv-section">
-            <h2 className="cv-section-title">Research &amp; Publications (Google Scholar)</h2>
+            <h3 className="cv-section-title">Academic Appointments &amp; Affiliations</h3>
+            <ul className="cv-bullet-list">
+              {profile.appointments.map((item) => (
+                <li key={item.role} className="cv-item">
+                  <span className="cv-item-title">{item.role}</span>, {item.organization}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {ongoingProjects.length > 0 && (
+            <section className="cv-section">
+              <h3 className="cv-section-title">Ongoing Research Projects</h3>
+              {ongoingProjects.map((project) => (
+                <div key={project.id} className="cv-item">
+                  <div className="cv-item-row">
+                    <span className="cv-item-title">{project.collaborator}</span>
+                    <span className="cv-item-date">{project.period}</span>
+                  </div>
+                  <div className="cv-item-sub">{project.topic}</div>
+                </div>
+              ))}
+            </section>
+          )}
+
+          <section className="cv-section">
+            <h3 className="cv-section-title">Publications</h3>
             <ol className="cv-pub-list">
               {publications.map((pub) => (
                 <li key={pub.id}>
@@ -147,34 +166,21 @@ export default function CvModal({ isOpen, onClose, data }) {
             </ol>
           </section>
 
-          {ongoingProjects.length > 0 && (
-            <section className="cv-section">
-              <h2 className="cv-section-title">Ongoing Projects</h2>
-              {ongoingProjects.map((project) => (
-                <div key={project.id} className="cv-item">
-                  <div className="cv-item-row">
-                    <span className="cv-item-title">{project.collaborator}</span>
-                    <span className="cv-item-date">{project.period}</span>
-                  </div>
-                  <div className="cv-item-sub">{project.topic}</div>
-                </div>
-              ))}
-            </section>
-          )}
-
           <section className="cv-section" style={{ marginBottom: 0 }}>
-            <h2 className="cv-section-title">Selected Activities &amp; International Engagements</h2>
+            <h3 className="cv-section-title">
+              Conferences, Field Schools &amp; Community Engagements
+            </h3>
             {activities.map((activity) => (
               <div key={activity.id} className="cv-item">
                 <div className="cv-item-row">
                   <span className="cv-item-title">{activity.title}</span>
-                  <span className="cv-item-date">
-                    {activity.date} · {activity.location}
-                  </span>
+                  <span className="cv-item-date">{activity.date}</span>
                 </div>
-                <div className="cv-item-sub">{activity.role}</div>
+                <div className="cv-item-sub">
+                  {activity.role} | {activity.location}
+                </div>
                 {activity.presentationTitle && (
-                  <div className="cv-item-sub" style={{ fontStyle: 'italic', marginTop: '0.15rem' }}>
+                  <div className="cv-item-sub cv-item-italic">
                     {activity.presentationTitle}
                   </div>
                 )}

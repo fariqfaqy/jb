@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { GoogleScholarIcon, InstagramIcon, OrcidIcon } from './icons/AcademicIcons';
 import portraitImg from '../assets/jubakti-profile.jpg';
-import quotePortraitImg from '../assets/jubakti-quote-cutout.png';
+import quotePortraitImg from '../assets/jubakti-hello-cutout.png';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
@@ -124,17 +124,11 @@ export default function ProfileSection({ profile }) {
               <div className="profile-quote-media">
                 <img
                   src={quotePortraitImg}
-                  alt="Jubakti Anggoro, S.E. wearing the Universitas Diponegoro ocean-blue almamater blazer"
+                  alt="Hi I'm Jubakti. Jubakti Anggoro, S.E. wearing the Universitas Diponegoro ocean-blue almamater blazer"
                   loading="lazy"
                   className="profile-quote-img"
                 />
               </div>
-
-              <figcaption className="profile-greeting-body">
-                <span className="profile-greeting-kicker">Hai I&apos;m</span>
-                <span className="profile-greeting-name">Jubakti</span>
-                <span className="profile-greeting-bar" aria-hidden="true" />
-              </figcaption>
             </motion.figure>
           </div>
 

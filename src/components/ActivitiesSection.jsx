@@ -1,10 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Quote } from 'lucide-react';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
-export default function ActivitiesSection({ activities, quote, authorName }) {
+export default function ActivitiesSection({ activities, quote }) {
   return (
     <section id="activities" className="editorial-section section-anchor">
       <div className="site-container">
@@ -13,24 +12,21 @@ export default function ActivitiesSection({ activities, quote, authorName }) {
             <h2 className="section-heading">Activities &amp; Engagements</h2>
 
             {quote && (
-              <motion.figure
-                className="activities-quote-card"
+              <motion.blockquote
+                className="activities-quote-pure"
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
               >
-                <span className="profile-quote-mark" aria-hidden="true">
-                  <Quote size={16} strokeWidth={2.2} />
+                <span className="quote-mark quote-mark-open" aria-hidden="true">
+                  &ldquo;
                 </span>
-                <blockquote className="profile-quote-text">&ldquo;{quote}&rdquo;</blockquote>
-                {authorName && (
-                  <figcaption className="profile-quote-author">
-                    <span className="profile-quote-dash" aria-hidden="true" />
-                    <span>{authorName}</span>
-                  </figcaption>
-                )}
-              </motion.figure>
+                {quote}
+                <span className="quote-mark quote-mark-close" aria-hidden="true">
+                  &rdquo;
+                </span>
+              </motion.blockquote>
             )}
           </div>
 
@@ -51,14 +47,20 @@ export default function ActivitiesSection({ activities, quote, authorName }) {
                       rel="noopener noreferrer"
                       className="activity-photo-link"
                       aria-label={`View official page for ${activity.title}`}
-                      style={activity.imageBg ? { backgroundColor: activity.imageBg } : undefined}
+                      style={{
+                        ...(activity.imageBg ? { backgroundColor: activity.imageBg } : {}),
+                        ...(activity.imageAspect ? { aspectRatio: activity.imageAspect } : {}),
+                      }}
                     >
                       <img
                         src={activity.image}
                         alt={activity.imageAlt || activity.title}
                         loading="lazy"
                         className="activity-photo"
-                        style={{ objectPosition: activity.imagePosition || 'center center' }}
+                        style={{
+                          objectPosition: activity.imagePosition || 'center center',
+                          ...(activity.imageAspect === 'auto' ? { height: 'auto' } : {}),
+                        }}
                       />
                     </a>
                   )}

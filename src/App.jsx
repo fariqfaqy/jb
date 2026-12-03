@@ -106,7 +106,6 @@ export default function App() {
             <ActivitiesSection
               activities={academicData.activities}
               quote={academicData.profile.quote}
-              authorName={academicData.profile.fullName}
             />
 
             <ContactSection
