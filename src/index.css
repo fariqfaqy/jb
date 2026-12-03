@@ -836,6 +836,7 @@ img {
     width: 148%;
     max-width: none;
     margin-left: 0;
+    left: -34px;
     margin-top: -32px;
   }
 }
@@ -2159,6 +2160,8 @@ img {
 @media (max-width: 1180px) {
   #profile .profile-quote-img {
     width: 134%;
+    margin-left: 0;
+    left: -24px;
     margin-top: -24px;
   }
 
@@ -2284,6 +2287,7 @@ img {
     width: 108%;
     max-width: 108%;
     margin-left: 0;
+    left: 0;
     margin-top: -14px;
   }
 
@@ -2553,8 +2557,8 @@ img {
   }
 
   .profile-quote-img {
-    width: 112%;
-    max-width: 112%;
+    width: 102%;
+    max-width: 102%;
   }
 
   .activities-quote-pure {
