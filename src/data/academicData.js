@@ -62,6 +62,7 @@ export const academicData = {
       'Sustainable Development',
       'Blue Economy and Coastal Development',
     ],
+    quote: 'Beyond answering questions, research is about understanding, engaging, and contributing.',
     education: [
       {
         degree: "Master's Degree in Economics",

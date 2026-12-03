@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, FileText, Mail, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, FileText, Mail, X } from 'lucide-react';
 import {
   GoogleScholarIcon,
   InstagramIcon,
@@ -11,16 +11,33 @@ import {
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
 export default function ContactSection({ profile, galleryPhotos = [], onOpenCv }) {
-  const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const selectedPhoto = selectedIndex !== null ? galleryPhotos[selectedIndex] : null;
 
   useEffect(() => {
-    if (!selectedPhoto) return undefined;
+    if (selectedIndex === null || galleryPhotos.length === 0) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedPhoto(null);
+      if (e.key === 'Escape') {
+        setSelectedIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % galleryPhotos.length));
+      } else if (e.key === 'ArrowLeft') {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev - 1 + galleryPhotos.length) % galleryPhotos.length
+        );
+      }
     };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedPhoto]);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedIndex, galleryPhotos.length]);
 
   const channels = [
     {
@@ -61,14 +78,14 @@ export default function ContactSection({ profile, galleryPhotos = [], onOpenCv }
                       className="contact-marquee-group"
                       aria-hidden={copyIdx === 1 ? 'true' : undefined}
                     >
-                      {galleryPhotos.map((photo) => (
+                      {galleryPhotos.map((photo, photoIdx) => (
                         <button
                           key={`${copyIdx}-${photo.id}`}
                           type="button"
                           className="contact-marquee-card"
                           tabIndex={copyIdx === 1 ? -1 : 0}
                           aria-label={photo.alt}
-                          onClick={() => setSelectedPhoto(photo)}
+                          onClick={() => setSelectedIndex(photoIdx)}
                         >
                           <img
                             src={photo.src}
@@ -90,7 +107,7 @@ export default function ContactSection({ profile, galleryPhotos = [], onOpenCv }
             className="contact-grid"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
           >
             <div>
@@ -162,16 +179,47 @@ export default function ContactSection({ profile, galleryPhotos = [], onOpenCv }
           role="dialog"
           aria-modal="true"
           aria-label="Enlarged gallery photograph"
-          onClick={() => setSelectedPhoto(null)}
+          onClick={() => setSelectedIndex(null)}
         >
           <button
             type="button"
             className="gallery-lightbox-close"
             aria-label="Close photograph"
-            onClick={() => setSelectedPhoto(null)}
+            onClick={() => setSelectedIndex(null)}
           >
             <X size={20} />
           </button>
+
+          {galleryPhotos.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="gallery-lightbox-nav gallery-lightbox-prev"
+                aria-label="Previous photograph"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedIndex(
+                    (prev) => (prev - 1 + galleryPhotos.length) % galleryPhotos.length
+                  );
+                }}
+              >
+                <ChevronLeft size={22} />
+              </button>
+
+              <button
+                type="button"
+                className="gallery-lightbox-nav gallery-lightbox-next"
+                aria-label="Next photograph"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedIndex((prev) => (prev + 1) % galleryPhotos.length);
+                }}
+              >
+                <ChevronRight size={22} />
+              </button>
+            </>
+          )}
+
           <img
             src={selectedPhoto.src}
             alt={selectedPhoto.alt}

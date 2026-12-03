@@ -15,24 +15,28 @@ const SECTION_IDS = ['profile', 'publications', 'activities', 'contact'];
 export default function App() {
   const [activeSection, setActiveSection] = useState('profile');
   const [cvModalOpen, setCvModalOpen] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  const [isLandscape, setIsLandscape] = useState(
+    typeof window !== 'undefined' ? window.innerWidth >= window.innerHeight : true
   );
   const videoRef = useRef(null);
 
   useEffect(() => {
     const handleResize = () => {
-      setIsDesktop(window.innerWidth >= 768);
+      setIsLandscape(window.innerWidth >= window.innerHeight);
     };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
+    };
   }, []);
 
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.play().catch(() => {});
     }
-  }, [isDesktop]);
+  }, [isLandscape]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,10 +71,10 @@ export default function App() {
 
   return (
     <div id="top" className="site-shell">
-      {/* Single Ambient Coastal Video Background (web.mp4 on desktop, laut.mp4 on mobile) */}
+      {/* Single Ambient Coastal Video Background (web.mp4 for landscape, laut.mp4 for portrait) */}
       <div className="video-background-container no-print" aria-hidden="true">
         <video
-          key={isDesktop ? 'desktop-ocean' : 'mobile-ocean'}
+          key={isLandscape ? 'landscape-ocean' : 'portrait-ocean'}
           ref={videoRef}
           autoPlay
           loop
@@ -78,8 +82,8 @@ export default function App() {
           playsInline
           className="video-background"
         >
-          <source src={isDesktop ? seaVideoDesktop : seaVideoMobile} type="video/mp4" />
-          <source src={isDesktop ? '/web.mp4' : '/laut.mp4'} type="video/mp4" />
+          <source src={isLandscape ? seaVideoDesktop : seaVideoMobile} type="video/mp4" />
+          <source src={isLandscape ? '/web.mp4' : '/laut.mp4'} type="video/mp4" />
         </video>
       </div>
 
@@ -95,10 +99,15 @@ export default function App() {
             <PublicationsSection
               publications={academicData.publications}
               scholarMetrics={academicData.scholarMetrics}
+              orcidUrl={academicData.profile.orcidUrl}
               ongoingProjects={academicData.ongoingProjects}
             />
 
-            <ActivitiesSection activities={academicData.activities} />
+            <ActivitiesSection
+              activities={academicData.activities}
+              quote={academicData.profile.quote}
+              authorName={academicData.profile.fullName}
+            />
 
             <ContactSection
               profile={academicData.profile}

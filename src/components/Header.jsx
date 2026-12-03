@@ -17,8 +17,15 @@ export default function Header({ activeSection }) {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
+    const handleResize = () => {
+      if (window.innerWidth > 900) setMobileOpen(false);
+    };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [mobileOpen]);
 
   const handleNavClick = () => {
@@ -86,32 +93,43 @@ export default function Header({ activeSection }) {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            className="mobile-drawer"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ul className="mobile-nav-list">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      aria-current={isActive ? 'location' : undefined}
-                      onClick={handleNavClick}
-                      className={`mobile-nav-link ${isActive ? 'active' : ''}`}
-                    >
-                      <span>{item.label}</span>
-                      {isActive && <span className="mobile-active-dot" aria-hidden="true" />}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
+          <>
+            <motion.div
+              className="mobile-drawer-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              aria-hidden="true"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.div
+              className="mobile-drawer"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <ul className="mobile-nav-list">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        aria-current={isActive ? 'location' : undefined}
+                        onClick={handleNavClick}
+                        className={`mobile-nav-link ${isActive ? 'active' : ''}`}
+                      >
+                        <span>{item.label}</span>
+                        {isActive && <span className="mobile-active-dot" aria-hidden="true" />}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

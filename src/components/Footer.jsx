@@ -9,9 +9,6 @@ export default function Footer({ profile }) {
         </div>
 
         <div className="footer-right">
-          <a href={profile.orcidUrl} target="_blank" rel="noopener noreferrer">
-            ORCID {profile.orcidId}
-          </a>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>

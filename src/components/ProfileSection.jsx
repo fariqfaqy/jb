@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { GoogleScholarIcon, InstagramIcon, OrcidIcon } from './icons/AcademicIcons';
 import portraitImg from '../assets/jubakti-profile.jpg';
+import quotePortraitImg from '../assets/jubakti-quote-cutout.png';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
@@ -112,12 +113,35 @@ export default function ProfileSection({ profile }) {
         <div className="editorial-grid">
           <div className="section-rail">
             <h2 className="section-heading">Biography &amp; Academic Background</h2>
+
+            <motion.figure
+              className="profile-quote-card"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+            >
+              <div className="profile-quote-media">
+                <img
+                  src={quotePortraitImg}
+                  alt="Jubakti Anggoro, S.E. wearing the Universitas Diponegoro ocean-blue almamater blazer"
+                  loading="lazy"
+                  className="profile-quote-img"
+                />
+              </div>
+
+              <figcaption className="profile-greeting-body">
+                <span className="profile-greeting-kicker">Hai I&apos;m</span>
+                <span className="profile-greeting-name">Jubakti</span>
+                <span className="profile-greeting-bar" aria-hidden="true" />
+              </figcaption>
+            </motion.figure>
           </div>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
           >
             <div className="bio-card">

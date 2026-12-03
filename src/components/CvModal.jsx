@@ -51,12 +51,12 @@ export default function CvModal({ isOpen, onClose, data }) {
             <button
               ref={closeBtnRef}
               type="button"
-              className="btn-outline btn-sm"
+              className="btn-outline btn-sm cv-close-btn"
               onClick={onClose}
               aria-label="Close Curriculum Vitae"
             >
               <X size={15} strokeWidth={1.75} />
-              <span>Close</span>
+              <span className="cv-close-text">Close</span>
             </button>
           </div>
         </div>

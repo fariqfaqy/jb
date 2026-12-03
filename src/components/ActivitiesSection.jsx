@@ -1,22 +1,44 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { Quote } from 'lucide-react';
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1];
 
-export default function ActivitiesSection({ activities }) {
+export default function ActivitiesSection({ activities, quote, authorName }) {
   return (
     <section id="activities" className="editorial-section section-anchor">
       <div className="site-container">
         <div className="editorial-grid">
           <div className="section-rail">
             <h2 className="section-heading">Activities &amp; Engagements</h2>
+
+            {quote && (
+              <motion.figure
+                className="activities-quote-card"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+              >
+                <span className="profile-quote-mark" aria-hidden="true">
+                  <Quote size={16} strokeWidth={2.2} />
+                </span>
+                <blockquote className="profile-quote-text">&ldquo;{quote}&rdquo;</blockquote>
+                {authorName && (
+                  <figcaption className="profile-quote-author">
+                    <span className="profile-quote-dash" aria-hidden="true" />
+                    <span>{authorName}</span>
+                  </figcaption>
+                )}
+              </motion.figure>
+            )}
           </div>
 
           <motion.ol
             className="activities-list"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.08 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
           >
             {activities.map((activity) => (
