@@ -80,7 +80,7 @@ export const academicData = {
         organization: 'Sustainability & Entrepreneurship Labs (SEL), Universitas Diponegoro',
       },
       {
-        role: 'Research Assistant Professors',
+        role: 'Research Assistant Professor',
         organization: 'Faculty of Economics and Business, Universitas Diponegoro',
       },
       {
